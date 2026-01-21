@@ -31,7 +31,7 @@ export async function summarizeCommit(commitMessage: string, files: GithubFile[]
 **Files Changed (Full Content):**
 ${changes}
 
-**Task:** Provide a concise summary (under 150 words) that explains:
+**Task:** Provide a concise summary (under 100 words) that explains:
 1. What was changed
 2. Why these changes were likely made
 3. Key files affected`;
