@@ -9,7 +9,7 @@ interface CommitFile {
   status: string;
   patch?: string; // The code diff the AI needs
 }
-
+// This class calls endpoints for a certain git hub repo
 export class GithubService {
   private provider_token: string;
   private owner: string;
@@ -80,6 +80,11 @@ export class GithubService {
       const data = await this.fetchGithub(`/repos/${this.owner}/${this.repo}/git/trees/${branch}?recursive=1`)
       return data as GitNode[];
     }
+
+    public async getFileContent(branch : string, filePath: string) {
+      const data = await this.fetchGithub(`/repos/${this.owner}/${this.repo}/contents/${filePath}?ref=${branch}`);
+      return data;
+    }
     
     public async getBlame(branch: string, filePath: string) {
       //
@@ -87,10 +92,7 @@ export class GithubService {
       //
       const typename = await this.getFileType(branch, filePath);
       if (typename !== "Blob") {
-        return {
-          type: typename,
-          blame: null,
-        };
+        return null; // Not a file we can blame
       }
 
       //
@@ -139,7 +141,7 @@ export class GithubService {
       }
 
       const blameResult = await blameResponse.json();
-      return blameResult.data.repositoryOwner.repository.object.blame.ranges[0].commit;
+      return blameResult.data.repositoryOwner.repository.object.blame.ranges;
 
   }
 
